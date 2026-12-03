@@ -1,0 +1,11 @@
+1 head_office set policy → ERR FORBIDDEN
+2 head_office set all → ERR FORBIDDEN
+3 head_office direct update → ERR permission denied for table sod_policies
+4 admin all on → 15
+5 enabled: 15/15
+6 admin one off → 
+7 expense: false 75.000
+8 admin all off → 14
+9 enabled: 0/15
+10 notifications: 9
+11 sod:update holders: -

@@ -1,0 +1,20 @@
+{
+  "name": "hashim-erp",
+  "private": true,
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "web:install": "npm --prefix apps/web install",
+    "web": "npm --prefix apps/web run dev",
+    "web:build": "npm --prefix apps/web run build",
+    "build": "npm --prefix apps/web run build",
+    "db:push": "supabase db push",
+    "fn:deploy": "supabase functions deploy manage-user",
+    "gen:types": "supabase gen types typescript --linked > apps/web/src/types/database.types.ts",
+    "desktop:install": "npm --prefix apps/desktop install",
+    "desktop": "npm --prefix apps/desktop run dev",
+    "desktop:exe": "npm --prefix apps/desktop run dist",
+    "android:patch": "node scripts/patch-native.mjs"
+  }
+}

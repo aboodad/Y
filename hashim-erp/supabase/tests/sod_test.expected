@@ -1,0 +1,38 @@
+1a bm expense 100 → APP-B1-2026-000001
+1b bm expense 10 → true
+1c bm direct insert 100 → ERR SOD_APPROVAL_REQUIRED
+1d bm approves own → ERR FORBIDDEN
+1e ho approves → approved
+1f expense 100 created_by bm? true
+2a ki tester → APP-K1-2026-000001
+2b ki stolen → APP-K1-2026-000002
+2c ki sees own requests: 2
+2d bm2 (other branch) sees: 0
+2e bm2 approve → ERR NOT_FOUND
+   stock K1 P1 before: 3.000
+2f bm approves tester → approved
+2g bm rejects stolen → rejected
+   stock K1 P1 after: 2.000
+2h damaged rows by ki: tester by 00000007 cost 100.0000
+2i ki notified: تم اعتماد طلبك APP-K1-2026-000001 | رُفض طلبك APP-K1-2026-000002
+3a wm big purchase → APP-MAIN-2026-000001
+3b wm big invalid purchase → ERR INVALID_ITEM
+3c wm small purchase → true
+3d ho approves purchase → 5000.000
+3e approved purchase: PUR-MAIN-2026-000001 by 00000004 total 5000.000, PUR-MAIN-2026-000003 by 00000004 total 200.000, PUR-MAIN-2026-000004 by 00000004 total 5000.000
+4a acc purchase small → PUR-MAIN-2026-000005
+4b acc pays own invoice → ERR SOD_SAME_USER: من يستلم لا يدفع
+4c ho pays it → true
+   ss open shift: true
+5a ss 20%% discount → ERR DISCOUNT_LIMIT: 10.000
+5b ss 5%% discount → true
+6a ho request → {"id": "f6703be5-0153-43f1-bf71-47b27eaf83af", "request_no": "REQ-B2-2026-000001"}
+6b ho approves own request → ERR SOD_SAME_USER: من يطلب البضاعة لا يعتمد طلبه
+6c sa request+approve → approved
+6d exceptions logged: same_request
+7a bm expense 80 → APP-B1-2026-000002
+7b bm withdraws → 
+7c bm sets policy → ERR FORBIDDEN
+7d ho sets policy (admin only) → ERR FORBIDDEN
+7e conflicts: acc: يسجل الشراء ويعتمده | acc: يسجل المصروف ويعتمده | acc: يسجل فاتورة الشراء ويصرف دفعة المورد | acc: يسجل فاتورة المورد ويصرف دفعتها | acc: يصدر سند الصرف ويعتمده | acc: يُعدّ الرواتب ويعتمدها | bm: يسجل التالف ويعتمده | bm2: يسجل التالف ويعتمده | ho: يدير المستخدمين ويراجع سجل التدقيق | ho: يسجل التالف ويعتمده | ho: يسجل الشراء ويعتمده | ho: يسجل المصروف ويعتمده | ho: يسجل تسوية المخزون ويعتمدها | ho: يسجل فاتورة الشراء ويصرف دفعة المورد | ho: يسجل فاتورة المورد ويصرف دفعتها | ho: يصدر سند الصرف ويعتمده | ho: يطلب البضاعة ويعتمد الطلب | ho: يُعدّ الرواتب ويعتمدها | wm: يسجل التالف ويعتمده | wm: يسجل الشراء ويعتمده | wm: يطلب البضاعة ويعتمد الطلب
+7f ss conflicts → ERR FORBIDDEN

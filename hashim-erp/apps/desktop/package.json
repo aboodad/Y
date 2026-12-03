@@ -1,0 +1,45 @@
+{
+  "name": "hashim-erp-desktop",
+  "productName": "Hashim ERP",
+  "version": "9.3.0",
+  "description": "هاشم للطيب والعطور — نسخة سطح المكتب (Windows)",
+  "author": "Hashim Perfumes",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "build:web": "npm --prefix ../web run build",
+    "start": "electron .",
+    "dev": "npm run build:web && electron .",
+    "dist": "npm run build:web && electron-builder --win --x64",
+    "dist:portable": "npm run build:web && electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.hashim.erp",
+    "productName": "Hashim ERP",
+    "copyright": "Hashim Perfumes",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["main.cjs", "preload.cjs", "package.json"],
+    "extraResources": [{ "from": "../web/dist", "to": "web", "filter": ["**/*"] }],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png",
+      "artifactName": "HashimERP-Setup-${version}.${ext}"
+    },
+    "portable": { "artifactName": "HashimERP-Portable-${version}.${ext}" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "هاشم للطيب والعطور",
+      "uninstallDisplayName": "هاشم للطيب والعطور",
+      "installerLanguages": ["ar_SA", "en_US"],
+      "language": "1025"
+    }
+  }
+}

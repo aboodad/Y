@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2e2014" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>هاشم للطيب والعطور</title>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot" role="status" aria-label="جارٍ التحميل" style="min-height:100vh;display:flex;font-family:sans-serif;color:#6b5a45;background:#faf6ee">
+        <style>
+          .bk{background:linear-gradient(90deg,#f1e6d6 25%,#f8efe0 50%,#f1e6d6 75%);background-size:200% 100%;animation:bks 1.4s infinite linear;border-radius:10px}
+          .bd{background:rgba(255,255,255,.09);border-radius:8px}
+          @keyframes bks{0%{background-position:100% 0}100%{background-position:-100% 0}}
+          @media (prefers-reduced-motion:reduce){.bk{animation:none}}
+          .bside{width:256px;background:#2e2014;padding:18px;display:none;flex-direction:column;gap:14px}
+          @media (min-width:1024px){.bside{display:flex}}
+        </style>
+        <aside class="bside"><div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><div class="bd" style="width:40px;height:40px"></div><div class="bd" style="width:110px;height:14px"></div></div>
+          <div class="bd" style="height:13px;width:70%"></div><div class="bd" style="height:13px;width:55%"></div><div class="bd" style="height:13px;width:80%"></div><div class="bd" style="height:13px;width:60%"></div><div class="bd" style="height:13px;width:75%"></div><div class="bd" style="height:13px;width:50%"></div></aside>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #eadfcb;background:rgba(255,255,255,.7)"><div class="bk" style="width:36px;height:36px"></div><div style="display:flex;gap:10px"><div class="bk" style="width:36px;height:36px;border-radius:999px"></div><div class="bk" style="width:110px;height:40px;border-radius:16px"></div></div></div>
+          <div style="padding:16px">
+            <div class="bk" style="height:160px;border-radius:24px;margin-bottom:18px"></div>
+            <div class="bk" style="height:44px;max-width:420px;border-radius:12px;margin-bottom:18px"></div>
+            <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"><div class="bk" style="height:84px;border-radius:16px"></div><div class="bk" style="height:84px;border-radius:16px"></div><div class="bk" style="height:84px;border-radius:16px"></div><div class="bk" style="height:84px;border-radius:16px"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript><div style="padding:24px;font-family:sans-serif">يلزم تفعيل JavaScript لتشغيل النظام.</div></noscript>
+    <script>
+      // شبكة أمان: إن لم يقلع التطبيق خلال 8 ثوانٍ يظهر السبب بدل الشاشة البيضاء
+      (function () {
+        var errs = [];
+        function show() {
+          if (window.__APP_MOUNTED__) return;
+          var b = document.getElementById('boot'); if (!b) return;
+          b.style.flexDirection = 'column'; b.style.alignItems = 'center'; b.style.justifyContent = 'center'; b.style.padding = '24px'; b.style.textAlign = 'center';
+          b.innerHTML = '<b style="color:#2e2014;font-size:18px">تعذّر تشغيل النظام</b><p>حدّث الصفحة. إن تكرر الأمر أرسل النص التالي للمطوّر:</p><pre dir="ltr" style="max-width:90vw;white-space:pre-wrap;background:#f5efe2;padding:12px;border-radius:10px;font-size:12px"></pre>';
+          b.querySelector('pre').textContent = errs.join('\n') || 'no error captured (check Vercel build output / MIME type)';
+        }
+        window.addEventListener('error', function (e) { errs.push(String(e.message || e.error || 'script error') + (e.filename ? ' @ ' + e.filename : '')); setTimeout(show, 300); }, true);
+        window.addEventListener('unhandledrejection', function (e) { errs.push('Promise: ' + String(e.reason)); });
+        setTimeout(show, 8000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

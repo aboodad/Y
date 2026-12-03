@@ -1,0 +1,30 @@
+0a methods: تحويل,شبكة,نقدي
+0b products on 5%%: 2/2
+0c head_office changes tax mode → ERR FORBIDDEN
+0d super_admin changes tax mode → ok
+0e mode now inclusive? false
+   open shift: true
+1a no customer → ERR CUSTOMER_REQUIRED_FOR_CREDIT
+1b phone without name (new) → ERR CUSTOMER_REQUIRED
+1c customer without phone → ERR CUSTOMER_PHONE_REQUIRED
+1d same + phone given → true
+1e new name+phone → 220.500
+1f existing phone reuses customer → true
+1g old offline sale without customer → ERR CUSTOMER_REQUIRED_FOR_CREDIT
+   customers: بدون رقم:91112222:1 | سالم:+96893334444:2
+2a invoice 210 (2×105): total 220.500 sub 210.000 tax 10.500 disc 0.000
+2b line: line_total 220.500 tax 10.500 rate 5.000
+2c journal: 1101 210.000/0.000, 1110 10.500/0.000, 1120 0.000/200.000, 2103 0.000/10.500, 4101 0.000/210.000, 5101 200.000/0.000
+2d header discount 10 on 210: total 210.500 sub 210.000 tax 10.500 disc 10.000 | items tax 10.500
+2e journal: 1101 200.000/0.000, 1110 10.500/0.000, 1120 0.000/200.000, 2103 0.000/10.500, 4101 0.000/210.000, 4103 10.000/0.000, 5101 200.000/0.000 balanced=true
+2f discount 10.5 of 105 (10%% of pre-tax) → true
+3a return 1 of 2 → 99.750
+3b return journal: 1101 0.000/99.750, 1110 0.000/10.500, 1120 100.000/0.000, 2103 5.250/0.000, 4102 105.000/0.000, 5101 0.000/100.000
+   bm shift: true
+3c exchange 1×105 for P2 @84 → {"id": "3c8d4294-e267-4777-90c6-976aaf9256c2", "new_total": 88.200, "difference": -22.050, "exchange_no": "EXC-B1-2026-000001", "returned_total": 110.250}
+3d exchange journal: 1101 0.000/22.050, 1120 0.000/50.000, 1120 100.000/0.000, 2103 0.000/4.200, 2103 5.250/0.000, 4101 0.000/84.000, 4102 105.000/0.000, 5101 0.000/100.000, 5101 50.000/0.000
+4a new product tax: 5.000
+4b quote 2×21 → 493e4cd7-19c2-4e76-ac5b-0655c0a3d2a3
+4c quote: total 44.100 sub 42.000 tax 2.100
+5a all entries balanced: 0 unbalanced
+5b vat_output balance: 59.498

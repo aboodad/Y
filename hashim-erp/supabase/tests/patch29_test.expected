@@ -1,0 +1,10 @@
+   shift: true
+1 cash, no customer → true
+2 card (شبكة), no customer (required) → ERR CUSTOMER_REQUIRED
+3 transfer, no customer → ERR CUSTOMER_REQUIRED
+4 cash + transfer split, no customer → ERR CUSTOMER_REQUIRED
+5 credit (part paid), no customer → ERR CUSTOMER_REQUIRED_FOR_CREDIT
+6 transfer + name & phone → true
+7 credit + name & phone → 105
+8 cash with optional customer → true
+9 customers created: آجل,محول,نقدي اختياري
