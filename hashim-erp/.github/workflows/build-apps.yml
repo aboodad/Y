@@ -1,0 +1,31 @@
+name: Build Hashim APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Supabase env
+        run: |
+          printf 'VITE_SUPABASE_URL=%s\nVITE_SUPABASE_ANON_KEY=%s\nVITE_CURRENCY_LABEL=ر.ع.\n' "${{ secrets.VITE_SUPABASE_URL }}" "${{ secrets.VITE_SUPABASE_ANON_KEY }}" > hashim-erp/apps/web/.env
+      - run: npm --prefix hashim-erp/apps/web install --no-audit --no-fund
+      - run: npm --prefix hashim-erp/apps/web run build
+      - name: Capacitor Android
+        working-directory: hashim-erp/apps/web
+        run: |
+          [ -d android ] || npx cap add android
+          node ../../scripts/patch-native.mjs
+          npx cap sync android
+      - name: Gradle assembleDebug
+        working-directory: hashim-erp/apps/web/android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with: { name: HashimERP-Android, path: hashim-erp/apps/web/android/app/build/outputs/apk/debug/*.apk }
